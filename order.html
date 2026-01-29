@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🍽️ Place Your Order - Phana Food</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Quicksand", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fff5f5 0%, #fff0f6 100%);
+        min-height: 100vh;
+      }
+
+      .navbar {
+        background: linear-gradient(90deg, #ff6b6b 0%, #feca57 100%) !important;
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+      }
+
+      .navbar-brand {
+        font-family: "Fredoka One", cursive;
+        font-size: 1.5rem !important;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .order-form-container {
+        background: white;
+        border-radius: 25px;
+        padding: 2rem;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin: 2rem auto;
+      }
+
+      .form-title {
+        font-family: "Fredoka One", cursive;
+        color: #ff6b6b;
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-control,
+      .form-select {
+        border: 2px solid #f0f0f0;
+        border-radius: 15px;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #ff6b6b;
+        box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25);
+      }
+
+      .form-control:hover,
+      .form-select:hover {
+        border-color: #feca57;
+      }
+
+      .btn-submit {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+        border: none;
+        border-radius: 25px;
+        padding: 15px 30px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+      }
+
+      .btn-submit:hover {
+        background: linear-gradient(135deg, #ee5a5a 0%, #ff6b6b 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+      }
+
+      .food-preview {
+        background: linear-gradient(135deg, #fff5f5 0%, #fff0f6 100%);
+        border-radius: 15px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+
+      .food-emoji {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .food-name {
+        font-family: "Fredoka One", cursive;
+        color: #ff6b6b;
+        font-size: 1.3rem;
+      }
+
+      .food-price {
+        color: #feca57;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .quantity-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid #ff6b6b;
+        background: white;
+        color: #ff6b6b;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .quantity-btn:hover {
+        background: #ff6b6b;
+        color: white;
+      }
+
+      .input-group-text {
+        background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+        color: white;
+        border: none;
+        border-radius: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">🍔 Yummy Food</a>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light rounded-pill" href="index.html"
+            >🏠 Home</a
+          >
+          <a class="btn btn-outline-light rounded-pill" href="index.html#about"
+            >ℹ️ About</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="order-form-container">
+        <h2 class="form-title">🛒 Place Your Order</h2>
+
+        <div id="foodPreview" class="food-preview" style="display: none">
+          <div class="food-emoji" id="foodEmoji">🍔</div>
+          <div class="food-name" id="foodName">Burger</div>
+          <div class="food-price" id="foodPrice">$3</div>
+        </div>
+
+        <form id="orderForm" action="summary.html" class="mt-4">
+          <div class="mb-4">
+            <label class="form-label">👤 Your Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="customerName"
+              name="customerName"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">📞 Phone Number</label>
+            <input
+              type="tel"
+              class="form-control"
+              id="phoneNumber"
+              name="phoneNumber"
+              placeholder="Enter your phone number"
+              required
+            />
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">📍 Delivery Address</label>
+            <textarea
+              class="form-control"
+              id="deliveryAddress"
+              name="deliveryAddress"
+              rows="3"
+              placeholder="Enter your delivery address"
+              required
+            ></textarea>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">🍕 Select Food</label>
+            <select
+              class="form-select"
+              id="foodSelect"
+              name="foodSelect"
+              required
+            >
+              <option value="">Choose your favorite food...</option>
+              <option value="Burger|3">🍔 Burger - $3</option>
+              <option value="Pizza|5">🍕 Pizza - $5</option>
+              <option value="Fried Rice|4">🍚 Fried Rice - $4</option>
+              <option value="noodles|3">🍜 noodles - $3</option>
+              <option value="Ice Cream|2">🍦 Ice Cream - $2</option>
+              <option value="Drinks|1">🥤 Drinks - $1</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">🔢 Quantity</label>
+            <div class="quantity-control">
+              <button
+                type="button"
+                class="quantity-btn"
+                onclick="changeQuantity(-1)"
+              >
+                −
+              </button>
+              <input
+                type="number"
+                class="form-control text-center"
+                id="quantity"
+                name="quantity"
+                value="1"
+                min="1"
+                max="99"
+                readonly
+              />
+              <button
+                type="button"
+                class="quantity-btn"
+                onclick="changeQuantity(1)"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">📝 Special Instructions</label>
+            <textarea
+              class="form-control"
+              id="specialInstructions"
+              name="specialInstructions"
+              rows="2"
+              placeholder="Any special requests? (optional)"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-submit text-white">
+            🚀 Submit Order
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Quantity control
+      function changeQuantity(delta) {
+        const quantityInput = document.getElementById("quantity");
+        let currentValue = parseInt(quantityInput.value);
+        let newValue = currentValue + delta;
+        if (newValue >= 1 && newValue <= 99) {
+          quantityInput.value = newValue;
+        }
+      }
+
+      // Pre-fill food from URL parameters
+      window.onload = function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const food = urlParams.get("food");
+        const price = urlParams.get("price");
+
+        if (food && price) {
+          const foodSelect = document.getElementById("foodSelect");
+          const foodPreview = document.getElementById("foodPreview");
+          const foodEmoji = document.getElementById("foodEmoji");
+          const foodName = document.getElementById("foodName");
+          const foodPrice = document.getElementById("foodPrice");
+
+          // Set the select value
+          foodSelect.value = food + "|" + price;
+
+          // Show food preview
+          foodPreview.style.display = "block";
+
+          // Set preview content
+          const foodEmojis = {
+            Burger: "🍔",
+            Pizza: "🍕",
+            "Fried Rice": "🍚",
+            noodles: "🍜",
+            "Ice Cream": "🍦",
+            Drinks: "🥤",
+          };
+
+          foodEmoji.textContent = foodEmojis[food] || "🍽️";
+          foodName.textContent = food;
+          foodPrice.textContent = "$" + price;
+        }
+      };
+
+      // Form validation
+      document
+        .getElementById("orderForm")
+        .addEventListener("submit", function (e) {
+          const customerName = document
+            .getElementById("customerName")
+            .value.trim();
+          const phoneNumber = document
+            .getElementById("phoneNumber")
+            .value.trim();
+          const deliveryAddress = document
+            .getElementById("deliveryAddress")
+            .value.trim();
+          const foodSelect = document.getElementById("foodSelect").value;
+
+          if (
+            !customerName ||
+            !phoneNumber ||
+            !deliveryAddress ||
+            !foodSelect
+          ) {
+            e.preventDefault();
+            alert("Please fill in all required fields!");
+            return false;
+          }
+
+          if (!/^\d{8,11}$/.test(phoneNumber)) {
+            e.preventDefault();
+            alert("Please enter a valid phone number (8-11 digits)!");
+            return false;
+          }
+
+          // Store order data in localStorage for summary page
+          const orderData = {
+            customerName: customerName,
+            phoneNumber: phoneNumber,
+            deliveryAddress: deliveryAddress,
+            food: foodSelect.split("|")[0],
+            price: parseInt(foodSelect.split("|")[1]),
+            quantity: parseInt(document.getElementById("quantity").value),
+            specialInstructions: document
+              .getElementById("specialInstructions")
+              .value.trim(),
+          };
+
+          localStorage.setItem("yummyOrder", JSON.stringify(orderData));
+          return true;
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

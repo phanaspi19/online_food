@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✅ Order Confirmed - Phana Food</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Quicksand", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fff5f5 0%, #fff0f6 100%);
+        min-height: 100vh;
+      }
+
+      .navbar {
+        background: linear-gradient(90deg, #ff6b6b 0%, #feca57 100%) !important;
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+      }
+
+      .navbar-brand {
+        font-family: "Fredoka One", cursive;
+        font-size: 1.5rem !important;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .summary-container {
+        background: white;
+        border-radius: 25px;
+        padding: 2rem;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        max-width: 700px;
+        margin: 2rem auto;
+      }
+
+      .success-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 3px dashed #f0f0f0;
+      }
+
+      .success-emoji {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+      }
+
+      .success-title {
+        font-family: "Fredoka One", cursive;
+        color: #ff6b6b;
+        font-size: 2rem;
+      }
+
+      .success-subtitle {
+        color: #888;
+      }
+
+      .order-section {
+        margin-bottom: 1.5rem;
+      }
+
+      .section-title {
+        font-family: "Fredoka One", cursive;
+        color: #feca57;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .info-card {
+        background: linear-gradient(135deg, #fff5f5 0%, #fff0f6 100%);
+        border-radius: 15px;
+        padding: 1.2rem;
+        margin-bottom: 1rem;
+      }
+
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .info-row:last-child {
+        border-bottom: none;
+      }
+
+      .info-label {
+        color: #888;
+        font-weight: 600;
+      }
+
+      .info-value {
+        color: #333;
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .food-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 1rem;
+        background: white;
+        border-radius: 15px;
+        margin-bottom: 1rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .food-emoji {
+        font-size: 2.5rem;
+      }
+
+      .food-details {
+        flex: 1;
+      }
+
+      .food-name {
+        font-weight: bold;
+        color: #333;
+        font-size: 1.1rem;
+      }
+
+      .food-meta {
+        color: #888;
+        font-size: 0.9rem;
+      }
+
+      .food-total {
+        font-family: "Fredoka One", cursive;
+        color: #ff6b6b;
+        font-size: 1.2rem;
+      }
+
+      .grand-total {
+        background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        text-align: center;
+        margin-top: 1.5rem;
+      }
+
+      .grand-total-label {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      .grand-total-amount {
+        font-family: "Fredoka One", cursive;
+        font-size: 2.5rem;
+      }
+
+      .btn-back {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+        border: none;
+        border-radius: 25px;
+        padding: 15px 30px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-top: 1.5rem;
+      }
+
+      .btn-back:hover {
+        background: linear-gradient(135deg, #ee5a5a 0%, #ff6b6b 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+      }
+
+      .empty-order {
+        text-align: center;
+        padding: 3rem;
+        color: #888;
+      }
+
+      .empty-order-emoji {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">🍔 Yummy Food</a>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light rounded-pill" href="index.html"
+            >🏠 Home</a
+          >
+          <a class="btn btn-outline-light rounded-pill" href="index.html#about"
+            >ℹ️ About</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="summary-container" id="summaryContent">
+        <!-- Content will be loaded dynamically -->
+      </div>
+    </div>
+
+    <script>
+      // Load order data from localStorage
+      function loadOrderSummary() {
+        const summaryContent = document.getElementById("summaryContent");
+        const orderData = localStorage.getItem("yummyOrder");
+
+        if (!orderData) {
+          summaryContent.innerHTML = `
+                <div class="empty-order">
+                    <div class="empty-order-emoji">🛒</div>
+                    <h3>No Order Found</h3>
+                    <p>Please place an order first!</p>
+                    <a href="order.html" class="btn btn-back text-white" style="width: auto; padding: 12px 25px;">📝 Place Order</a>
+                </div>
+            `;
+          return;
+        }
+
+        const order = JSON.parse(orderData);
+        const total = order.price * order.quantity;
+
+        const foodEmojis = {
+          Burger: "🍔",
+          Pizza: "🍕",
+          "Fried Rice": "🍚",
+          noodles: "🍜",
+          "Ice Cream": "🍦",
+          Drinks: "🥤",
+        };
+
+        summaryContent.innerHTML = `
+            <div class="success-header">
+                <div class="success-emoji">✅</div>
+                <h1 class="success-title">Order Confirmed!</h1>
+                <p class="success-subtitle">Thank you for your order, ${order.customerName}!</p>
+            </div>
+            
+            <div class="order-section">
+                <div class="section-title">👤 Customer Information</div>
+                <div class="info-card">
+                    <div class="info-row">
+                        <span class="info-label">Name</span>
+                        <span class="info-value">${order.customerName}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value">📞 ${order.phoneNumber}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Address</span>
+                        <span class="info-value">📍 ${order.deliveryAddress}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-section">
+                <div class="section-title">🍕 Order Details</div>
+                <div class="food-item">
+                    <div class="food-emoji">${foodEmojis[order.food] || "🍽️"}</div>
+                    <div class="food-details">
+                        <div class="food-name">${order.food}</div>
+                        <div class="food-meta">Unit Price: $${order.price} × Quantity: ${order.quantity}</div>
+                    </div>
+                    <div class="food-total">$${total}</div>
+                </div>
+                
+                ${
+                  order.specialInstructions
+                    ? `
+                <div class="info-card" style="background: linear-gradient(135deg, #fff9e6 0%, #fff5f5 100%);">
+                    <div class="section-title" style="font-size: 1rem; margin-bottom: 0.5rem;">📝 Special Instructions</div>
+                    <p style="margin: 0; color: #666;">${order.specialInstructions}</p>
+                </div>
+                `
+                    : ""
+                }
+            </div>
+            
+            <div class="grand-total">
+                <div class="grand-total-label">Total Amount</div>
+                <div class="grand-total-amount">$${total}</div>
+            </div>
+            
+            <a href="index.html" class="btn btn-back text-white">
+                🏠 Back to Menu
+            </a>
+        `;
+      }
+
+      // Load summary on page load
+      window.onload = loadOrderSummary;
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
